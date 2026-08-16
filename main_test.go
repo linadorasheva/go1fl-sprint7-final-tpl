@@ -70,6 +70,8 @@ func TestCafeCount(t *testing.T) {
 
 		handler.ServeHTTP(response, req)
 
+		assert.Equal(t, http.StatusOK, response.Code)
+
 		normalizedBody := strings.TrimSpace(response.Body.String())
 		actualCount := 0
 
@@ -100,6 +102,8 @@ func TestCafeSearch(t *testing.T) {
 		req := httptest.NewRequest("GET", url, nil)
 
 		handler.ServeHTTP(response, req)
+
+		assert.Equal(t, http.StatusOK, response.Code)
 
 		normalizedBody := strings.TrimSpace(response.Body.String())
 
